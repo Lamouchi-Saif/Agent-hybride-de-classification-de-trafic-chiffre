@@ -1,15 +1,33 @@
-# Initial dependencies — versions will be pinned after validation.
 
+# ==========================================
+# Hybrid Encrypted Traffic Classification
+# Python 3.15.2
+# ==========================================
+
+# Scientific computing
 numpy
 pandas
 scipy
+
+# Machine learning
 scikit-learn
+
+# Visualization
 matplotlib
 seaborn
-shap
-scapy
-joblib
-jupyter
-pytest
 
-# Install PyTorch separately after validating Python compatibility.
+# Model persistence
+joblib
+
+# Network analysis
+scapy
+
+# Explainability
+shap
+
+# Experimentation
+jupyter
+ipykernel
+
+# Testing
+pytest
