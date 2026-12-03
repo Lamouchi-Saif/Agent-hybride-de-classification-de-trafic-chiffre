@@ -1,0 +1,15 @@
+# Initial dependencies — versions will be pinned after validation.
+
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+shap
+scapy
+joblib
+jupyter
+pytest
+
+# Install PyTorch separately after validating Python compatibility.
