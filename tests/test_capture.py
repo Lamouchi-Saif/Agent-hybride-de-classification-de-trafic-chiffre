@@ -88,7 +88,7 @@ def test_malformed_row_is_skipped() -> None:
 def test_read_pcap_runs_tshark_and_yields_parsed_packets(tmp_path) -> None:
     pcap = tmp_path / "sample.pcap"
     pcap.touch()
-    output = "\t".join(_row()) + "\n"
+    output = ",".join(_row()) + "\n"
 
     with patch("capture.inspect_pcap.shutil.which", return_value="/usr/bin/tshark"):
         with patch(

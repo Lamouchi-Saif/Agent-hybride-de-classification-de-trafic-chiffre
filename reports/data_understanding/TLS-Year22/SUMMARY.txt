@@ -1,0 +1,21 @@
+Dataset: TLS-Year22
+Total flows scanned: 10,000,000
+Daily tables: 357
+APP classes: 180
+CATEGORY classes: 23
+Sampled flows: 53,550
+PPI_LEN=0: 0
+PPI_LEN<5: 469,419
+PPI_LEN<10: 3,517,460
+PPI_LEN<20: 7,874,459
+Invalid PPI lengths in detailed sample: 0
+
+PPI channels:
+0 = IPT (ms)
+1 = direction (+1/-1)
+2 = payload size (bytes)
+3 = TCP PUSH (TLS only)
+
+Full-dataset counts are exact.
+Behavioral plots use the deterministic sample.
+No ML training was performed.
