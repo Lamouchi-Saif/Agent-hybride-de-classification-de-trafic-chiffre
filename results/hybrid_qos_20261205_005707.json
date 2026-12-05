@@ -1,0 +1,50 @@
+{
+    "date": "20261205_005707",
+    "experiment": "hybrid_decision_to_qos",
+    "topology": "h1-s1-h2",
+    "capacity_mbit": 5,
+    "priority_services_configured": [
+        "TLS_HTTPS"
+    ],
+    "flows": [
+        {
+            "service": "TLS_HTTPS",
+            "test_port": 443,
+            "hybrid_decision": {
+                "label": "TLS_HTTPS",
+                "source": "RULES",
+                "confidence": 0.9,
+                "reason": "Accepted symbolic rule above confidence threshold"
+            },
+            "qos_policy": {
+                "category": "PRIORITY",
+                "dscp": "EF",
+                "htb_class": "1:10",
+                "reason": "Service explicitly configured as priority"
+            },
+            "received_mbit": 3.7976543944010084,
+            "iperf_error": null
+        },
+        {
+            "service": "DNS",
+            "test_port": 53,
+            "hybrid_decision": {
+                "label": "DNS",
+                "source": "RULES",
+                "confidence": 0.95,
+                "reason": "Accepted symbolic rule above confidence threshold"
+            },
+            "qos_policy": {
+                "category": "STANDARD",
+                "dscp": "CS0",
+                "htb_class": "1:20",
+                "reason": "Service uses the standard QoS policy"
+            },
+            "received_mbit": 0.9238184272584262,
+            "iperf_error": null
+        }
+    ],
+    "htb_statistics": "class htb 1:10 parent 1:1 leaf 10: prio 0 rate 3Mbit ceil 5Mbit burst 1600b cburst 1600b\r\n Sent 5119241 bytes 3401 pkt (dropped 0, overlimits 1395 requeues 0) \r\n backlog 0b 0p requeues 0\r\n lended: 1205 borrowed: 416 giants: 0\r\n tokens: 16258 ctokens: -135\r\n\r\nclass htb 1:1 root rate 5Mbit ceil 5Mbit burst 1600b cburst 1600b\r\n Sent 6404122 bytes 4277 pkt (dropped 0, overlimits 419 requeues 0) \r\n backlog 0b 0p requeues 0\r\n lended: 418 borrowed: 0 giants: 0\r\n tokens: 38250 ctokens: 38250\r\n\r\nclass htb 1:20 parent 1:1 leaf 20: prio 1 rate 1Mbit ceil 5Mbit burst 1600b cburst 1600b\r\n Sent 1284881 bytes 876 pkt (dropped 0, overlimits 292 requeues 0) \r\n backlog 0b 0p requeues 0\r\n lended: 487 borrowed: 2 giants: 0\r\n tokens: 191250 ctokens: 38250\r\n\r\nclass fq_codel 10:243 parent 10: \r\n (dropped 0, overlimits 0 requeues 0) \r\n backlog 0b 0p requeues 0\r\n  deficit 1382 count 1 lastcount 1 ldelay 18.4ms\r\nclass fq_codel 20:8a parent 20: \r\n (dropped 0, overlimits 0 requeues 0) \r\n backlog 0b 0p requeues 0\r\n  deficit 1448 count 1 lastcount 1 ldelay 20ms\r\nclass fq_codel 20:1ef parent 20: \r\n (dropped 0, overlimits 0 requeues 0) \r\n backlog 0b 0p requeues 0\r\n  deficit 1444 count 0 lastcount 0 ldelay 2us\r\n",
+    "filter_statistics": "filter protocol ip pref 1 u32 chain 0 \r\nfilter protocol ip pref 1 u32 chain 0 fh 800: ht divisor 1 \r\nfilter protocol ip pref 1 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:10 not_in_hw (rule hit 2210 success 1692)\r\n  match 00b80000/00fc0000 at 0 (success 1692 ) \r\nfilter protocol ip pref 2 u32 chain 0 \r\nfilter protocol ip pref 2 u32 chain 0 fh 801: ht divisor 1 \r\nfilter protocol ip pref 2 u32 chain 0 fh 801::800 order 2048 key ht 801 bkt 0 flowid 1:20 not_in_hw (rule hit 518 success 518)\r\n  match 00000000/00fc0000 at 0 (success 518 ) \r\n",
+    "limitation": "Demonstration uses symbolic decisions as hybrid input; no live ML model or packet capture is connected."
+}
